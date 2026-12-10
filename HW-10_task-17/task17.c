@@ -7,10 +7,11 @@ int task(FILE *input, int *window, size_t *head, size_t *length) {
     size_t third_change = 0;
     int previous_value = 0;
     int value;
+    int read_status;
 
     *head = 0;
     *length = 0;
-    while (fscanf(input, "%d", &value) == 1) {
+    while ((read_status = fscanf(input, "%d", &value)) == 1) {
         if (*length != 0) {
             /* Keep the answer while checking the rest of the input. */
             continue;
@@ -35,7 +36,7 @@ int task(FILE *input, int *window, size_t *head, size_t *length) {
         }
     }
 
-    if (!feof(input)) {
+    if (read_status == 0 || !feof(input)) {
         return 1;
     }
     if (count == 0) {
